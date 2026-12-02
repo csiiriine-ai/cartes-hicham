@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Un petit mot pour toi</title>
+<style>
+:root{--bg:#fdf6f3;--card:#ffffff;--ink:#3b2a2f;--muted:#8a7479;--accent:#c4626f;--soft:#f9e1e5;--line:#efd9dc;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1517;--card:#2a1f22;--ink:#f6e9ec;--muted:#b49ea3;--accent:#ff8499;--soft:#3a2a2e;--line:#4a373c}}
+:root[data-theme="dark"]{--bg:#1d1517;--card:#2a1f22;--ink:#f6e9ec;--muted:#b49ea3;--accent:#ff8499;--soft:#3a2a2e;--line:#4a373c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.5}
+main{max-width:520px;margin:0 auto;padding:28px 18px 48px}
+h1{font-size:1.7rem;text-align:center;margin:0 0 6px}
+.sub{text-align:center;color:var(--muted);margin:0 0 22px;font-size:1rem}
+.cfg{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;font-family:system-ui,sans-serif;font-size:.82rem;color:var(--muted);margin-bottom:22px}
+.cfg input,.cfg button{font:inherit;padding:5px 9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.cfg button{cursor:pointer}
+.card{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:0 0 14px;cursor:pointer}
+.card.locked{background:var(--soft);cursor:default;opacity:.85}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font-family:system-ui,sans-serif;font-weight:600;color:var(--accent);font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}
+.when{font-family:system-ui,sans-serif;color:var(--muted);font-size:.78rem;text-align:right}
+.ttl{font-size:1.35rem;font-weight:700;margin:6px 0 0}
+.hint{font-family:system-ui,sans-serif;color:var(--muted);font-size:.8rem;margin-top:6px}
+.body{display:none}
+.card.open .body{display:block}
+.card.open .hint{display:none}
+.ico{text-align:center;font-size:2.6rem;margin:10px 0 2px}
+.hd{font-weight:700;margin:12px 0 4px}
+.f{margin:8px 0 0}
+.m{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-style:italic}
+.foot{text-align:center;color:var(--muted);margin-top:26px;font-size:.95rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Pour toi ❤️</h1>
+<p class="sub">Un petit mot à ouvrir à chaque étape.</p>
+<div id="list"></div>
+<p class="foot">Une étape après l’autre. Je suis là. 💪</p>
+</main>
+<script>
+var CARDS=[
+{d:1,l:"Carte n°1 — Jour 1",t:"24 heures sans cigarette",i:"❤️",h:"Ton cœur te dit merci !",f:"Dès les 8 premières heures, ton taux de monoxyde de carbone sanguin a diminué de moitié. Tes cellules sont mieux oxygénées et ton risque d’infarctus commence déjà à diminuer.",m:"Félicitations 😘🥳 C’est le premier jour d’une très belle victoire. Je suis fière de toi, mon amour."},
+{d:2,l:"Carte n°2 — Jour 2",t:"48 heures sans cigarette",i:"👃",h:"Tes sens se réveillent !",f:"Ton goût et ton odorat commencent à s’affiner. Ton organisme retrouve progressivement des sensations atténuées par le tabac.",m:"Bravo !! Je sais que c’est difficile et je vois tous les efforts que tu fais mon amour ❤️"},
+{d:3,l:"Carte n°3 — Jour 3",t:"72 heures sans cigarette",i:"🫁",h:"Tes poumons reprennent leur souffle !",f:"Tes bronches commencent à se détendre. Respirer peut devenir plus facile. Tu as également atteint la période qui correspond généralement au pic du manque physique.",m:"Trois jours déjà ! J’espère que tu réalises ! Je crois en toi et je suis à tes côtés 😘"},
+{d:7,l:"Carte n°4 — Semaine 1",t:"168 heures de liberté",f:"Tu as traversé la période où les symptômes physiques du manque sont généralement les plus intenses. Ils devraient progressivement s’atténuer.",m:"Une semaine entière ! J’espère que tu es aussi fier de toi que je le suis. 😘"},
+{d:14,l:"Carte n°5 — Semaine 2",t:"Ton corps se répare",f:"À partir de cette période, ta circulation sanguine peut s’améliorer, tout comme tes capacités respiratoires.",m:"Chaque cigarette que tu ne fumes pas est une petite victoire. Continue, mon cœur. 😘"},
+{d:21,l:"Carte n°6 — Semaine 3",t:"21 jours de courage",f:"Les manifestations physiques du sevrage tendent à s’atténuer au cours des premières semaines.",m:"Tu es en train de construire une nouvelle habitude, pour toi et pour toutes les belles années qui nous attendent. 😘"},
+{d:28,l:"Carte n°7 — Semaine 4",t:"Presque un mois !",f:"Ton organisme entre dans une période où la toux et la fatigue peuvent diminuer, tandis que ton souffle s’améliore.",m:"Il y a quatre semaines, tu prenais une grande décision. Aujourd’hui, tu peux être fier de tout ce que tu as accompli. En tout cas moi je suis super fière de mon chéri 😘"},
+{d:35,l:"Carte n°8 — Semaine 5",t:"Un cœur en meilleure santé",f:"Depuis 35 jours, tu ne soumets plus ton système cardiovasculaire aux effets de chaque nouvelle cigarette.",m:"Prends soin de ce joli cœur, j’en ai encore besoin pour très longtemps. 😘"},
+{d:42,l:"Carte n°9 — Semaine 6",t:"42 jours de progrès",f:"Tu approches de la fin de la période habituelle des symptômes physiques du sevrage nicotinique.",m:"Même si certains jours sont plus difficiles que d’autres, aucun de tes efforts n’est perdu. Je t’aime ❤️"},
+{d:49,l:"Carte n°10 — Semaine 7",t:"Tes poumons se défendent mieux",f:"Les cils bronchiques se rétablissent progressivement et participent à l’élimination des sécrétions de tes voies respiratoires.",m:"Ton corps travaille chaque jour pour toi. Et moi, je continue de t’encourager. 😘"},
+{d:56,l:"Carte n°11 — Semaine 8",t:"56 jours de liberté",f:"Chez de nombreuses personnes, les symptômes physiques du manque ont désormais disparu, même si certaines envies peuvent persister.",m:"Regarde comme tu as avancé. Je sais que c’est beaucoup d’efforts, je veux simplement que tu sois heureux et en bonne santé pour qu’on puisse avoir une longue vie ensemble ❤️"},
+{d:63,l:"Carte n°12 — Semaine 9",t:"63 jours sans fumée",f:"Cela fait 1 512 heures que tu n’exposes plus tes poumons à la fumée de tes propres cigarettes.",m:"1 512 heures à prendre soin de toi. Voilà une raison supplémentaire d’être fier de toi. 😘"},
+{d:70,l:"Carte n°13 — Semaine 10",t:"Un meilleur souffle",f:"L’amélioration de tes capacités respiratoires et de ta circulation peut rendre tes activités sportives plus agréables.",m:"Encore plus de souffle pour le sport, les voyages et toutes nos futures aventures. 😘"},
+{d:77,l:"Carte n°14 — Semaine 11",t:"77 jours pour ton avenir",f:"En poursuivant ton arrêt, tu réduis progressivement tes risques de développer des maladies cardiovasculaires, respiratoires et certains cancers.",m:"Chaque journée compte. Tu te fais un magnifique cadeau à toi-même 🎁😘"},
+{d:84,l:"Carte n°15 — Semaine 12",t:"84 jours de victoire",f:"Tu as atteint une étape importante de la récupération de tes fonctions pulmonaires et circulatoires.",m:"Il y a trois mois environ, tu as décidé de changer quelque chose dans ta vie. Aujourd’hui, regarde tout ce que tu as accompli. Je t’aime et je suis tellement fière de toi. ❤️"}
+];
+var START="2026-12-02",peek=location.hash==="#apercu",list=document.getElementById("list");
+function render(){
+var p=START.split("-"),base=new Date(+p[0],+p[1]-1,+p[2]),now=new Date();
+list.innerHTML="";
+CARDS.forEach(function(c){
+var at=new Date(base.getFullYear(),base.getMonth(),base.getDate()+c.d);
+var ok=peek||now>=at;
+var b=document.createElement("button");b.type="button";b.className="card"+(ok?"":" locked");
+var when=at.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+var h='<div class="head"><span class="tag">'+(ok?"💌 ":"🔒 ")+c.l+'</span><span class="when">'+(ok?"":"à ouvrir le "+when)+'</span></div>';
+if(ok){
+h+='<div class="ttl">'+c.t+'</div><div class="hint">Touche pour ouvrir</div><div class="body">'+(c.i?'<div class="ico">'+c.i+'</div>':'')+(c.h?'<div class="hd">'+c.h+'</div>':'')+'<p class="f">'+c.f+'</p><p class="m">'+c.m+'</p></div>';
+}
+b.innerHTML=h;
+if(ok)b.addEventListener("click",function(){b.classList.toggle("open")});
+list.appendChild(b)})}
+window.addEventListener("hashchange",function(){peek=location.hash==="#apercu";render()});
+render();
+</script>
+</body>
+</html>
