@@ -60,16 +60,16 @@ var CARDS=[
 {d:77,l:"Carte n°14 — Semaine 11",t:"77 jours pour ton avenir",f:"En poursuivant ton arrêt, tu réduis progressivement tes risques de développer des maladies cardiovasculaires, respiratoires et certains cancers.",m:"Chaque journée compte. Tu te fais un magnifique cadeau à toi-même 🎁😘"},
 {d:84,l:"Carte n°15 — Semaine 12",t:"84 jours de victoire",f:"Tu as atteint une étape importante de la récupération de tes fonctions pulmonaires et circulatoires.",m:"Il y a trois mois environ, tu as décidé de changer quelque chose dans ta vie. Aujourd’hui, regarde tout ce que tu as accompli. Je t’aime et je suis tellement fière de toi. ❤️"}
 ];
-var START="2026-12-02",peek=location.hash==="#apercu",list=document.getElementById("list");
+var START="2026-12-03",peek=location.hash==="#apercu",list=document.getElementById("list");
 function render(){
 var p=START.split("-"),base=new Date(+p[0],+p[1]-1,+p[2]),now=new Date();
 list.innerHTML="";
 CARDS.forEach(function(c){
-var at=new Date(base.getFullYear(),base.getMonth(),base.getDate()+c.d);
+var at=new Date(base.getFullYear(),base.getMonth(),base.getDate()+c.d,18,0);
 var ok=peek||now>=at;
 var b=document.createElement("button");b.type="button";b.className="card"+(ok?"":" locked");
 var when=at.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
-var h='<div class="head"><span class="tag">'+(ok?"💌 ":"🔒 ")+c.l+'</span><span class="when">'+(ok?"":"à ouvrir le "+when)+'</span></div>';
+var h='<div class="head"><span class="tag">'+(ok?"💌 ":"🔒 ")+c.l+'</span><span class="when">'+(ok?"":"à ouvrir le "+when+" à 18 h")+'</span></div>';
 if(ok){
 h+='<div class="ttl">'+c.t+'</div><div class="hint">Touche pour ouvrir</div><div class="body">'+(c.i?'<div class="ico">'+c.i+'</div>':'')+(c.h?'<div class="hd">'+c.h+'</div>':'')+'<p class="f">'+c.f+'</p><p class="m">'+c.m+'</p></div>';
 }
